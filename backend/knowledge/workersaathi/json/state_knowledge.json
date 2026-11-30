@@ -1,0 +1,570 @@
+{
+  "description": "State and union territory labour guidance with primary sources, checked against the linked documents.",
+  "replaces": [
+    "KI-RAJASTHAN-GIG-ACT-2023",
+    "KI-KARNATAKA-GIG-ACT-2024",
+    "KI-KARNATAKA-GIG-ACT-2025",
+    "KI-JHARKHAND-GIG-ACT-2024",
+    "KI-BIHAR-GIG-ACT-2024",
+    "KI-TELANGANA-GIG-ACT-2024"
+  ],
+  "replaces_source_entries": ["54f8d2862979", "43609ada38fb", "c8b7e3bae9e8", "c0ae1cb0e1f7", "8b6fbf14e8aa"],
+  "items": [
+    {
+      "source_id": "STATE-MH-WAGES",
+      "title": "Maharashtra Wage Rules, 2026 — group claims, appeals and wage records",
+      "authority": "Labour Department, Government of Maharashtra",
+      "jurisdiction": "state",
+      "state": "Maharashtra",
+      "source_type": "rule",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages"
+      ],
+      "section": "Rules 38–40",
+      "content": "For employees and establishments covered by the Maharashtra Wage Rules, Rule 38 allows a Form II group claim under section 45(5) of the Code on Wages when the employees are from the same establishment and the claims concern the same wage period or incident of discrimination. Rule 39 prescribes Form III for appeals. Rule 40 specifies records for wages, overtime, deductions and attendance. Confirm the competent authority and coverage before filing.",
+      "official_url": "https://labour.maharashtra.gov.in/sites/default/files/2026-11/maharashtra-wage-rules-2026-final.pdf",
+      "document_url": "https://labour.maharashtra.gov.in/sites/default/files/2026-11/maharashtra-wage-rules-2026-final.pdf",
+      "legal_status": "in_force",
+      "effective_from": "2026-11-05",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-MH-BOCW",
+      "title": "Maharashtra construction worker welfare registration",
+      "authority": "Maharashtra Building and Other Construction Workers Welfare Board",
+      "jurisdiction": "state",
+      "state": "Maharashtra",
+      "source_type": "procedure",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare"
+      ],
+      "section": "",
+      "content": "The Board’s worker registration page links the application and work certificate. It asks for proof of age, address and identity, a certificate of construction work, and photographs. Use the checklist for individual construction workers and confirm the current work-history requirement with the Board.",
+      "official_url": "https://mahabocw.in/en/workers-registration/",
+      "document_url": "https://mahabocw.in/en/workers-registration/",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-MH-LABOUR-CONTACT",
+      "title": "Maharashtra Labour Department complaint and district contacts",
+      "authority": "Labour Department, Government of Maharashtra",
+      "jurisdiction": "state",
+      "state": "Maharashtra",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages",
+        "workplace_injury"
+      ],
+      "section": "",
+      "content": "Find the Commissioner of Labour and the office that serves the workplace. For delayed wages or wage deductions, have the workplace location, wage period, pay record and correspondence ready. The office can direct the worker to the appropriate authority. This contact directory is a starting point for assistance.",
+      "official_url": "https://labour.maharashtra.gov.in/en/contact-us",
+      "document_url": "https://labour.maharashtra.gov.in/en/contact-us",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-KA-GIG-PAYOUT",
+      "title": "Karnataka Platform Based Gig Workers Act, 2025 — payouts, deductions and termination",
+      "authority": "Government of Karnataka",
+      "jurisdiction": "state",
+      "state": "Karnataka",
+      "source_type": "act",
+      "worker_types": [
+        "gig_worker",
+        "platform_worker"
+      ],
+      "issue_categories": [
+        "unpaid_wages",
+        "platform_deactivation"
+      ],
+      "section": "Sections 12–15",
+      "content": "The Act requires covered platforms to explain deductions in the invoice for work and pay out according to the contract. For covered deactivation or termination, section 14 generally requires written reasons and 14 days’ prior notice. The Act allows immediate action on grounds involving bodily harm and provides a right to appeal in that case. Coverage depends on the worker and platform falling within the Act.",
+      "official_url": "https://www.indiacode.nic.in/bitstream/123456789/22201/1/72_of_2025_%28e%29.pdf",
+      "document_url": "https://www.indiacode.nic.in/bitstream/123456789/22201/1/72_of_2025_%28e%29.pdf",
+      "legal_status": "in_force",
+      "effective_from": "2025-05-30",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-KA-GIG-GRIEVANCE",
+      "title": "Karnataka Platform Based Gig Workers Act, 2025 — grievance and escalation",
+      "authority": "Government of Karnataka",
+      "jurisdiction": "state",
+      "state": "Karnataka",
+      "source_type": "act",
+      "worker_types": [
+        "gig_worker",
+        "platform_worker"
+      ],
+      "issue_categories": [
+        "unpaid_wages",
+        "platform_deactivation"
+      ],
+      "section": "Section 22",
+      "content": "A covered worker can take a payout or deactivation grievance to the platform’s Internal Dispute Resolution Committee, including through the prescribed web route. Section 22 provides a written action report within 14 days, with escalation available when that report is missing or unsatisfactory. Keep the invoice, platform messages and grievance reference. The reporting period and the final disposal period are separate.",
+      "official_url": "https://www.indiacode.nic.in/bitstream/123456789/22201/1/72_of_2025_%28e%29.pdf",
+      "document_url": "https://www.indiacode.nic.in/bitstream/123456789/22201/1/72_of_2025_%28e%29.pdf",
+      "legal_status": "in_force",
+      "effective_from": "2025-05-30",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-BH-WAGE-NOTICES",
+      "title": "Bihar minimum wage notifications for October 2026",
+      "authority": "Labour Resources and Migrant Workers Welfare Department, Government of Bihar",
+      "jurisdiction": "state",
+      "state": "Bihar",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages"
+      ],
+      "section": "Notifications 234–239",
+      "content": "The department lists notifications 238–239 for general minimum wage rates effective 1 October 2026 and notifications 236–237 for agricultural operations. Notifications 234–235 address worker classification. Match the job, category and wage period to the relevant order before comparing an actual payment.",
+      "official_url": "https://betastate.bihar.gov.in/labour/DyPageView?PageTitleID=1156",
+      "document_url": "https://betastate.bihar.gov.in/labour/DyPageView?PageTitleID=1156",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-BH-GIG-ACT",
+      "title": "Bihar Platform Based Gig Workers Act, 2025 — published text",
+      "authority": "Government of Bihar",
+      "jurisdiction": "state",
+      "state": "Bihar",
+      "source_type": "act",
+      "worker_types": [
+        "gig_worker",
+        "platform_worker"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare",
+        "platform_deactivation",
+        "unpaid_wages"
+      ],
+      "section": "Section 1",
+      "content": "The published Act creates a framework for a welfare board, registration and a social security fund for platform-based gig workers in Bihar. Section 1 provides for commencement by a separate Gazette notification and permits different commencement dates for different provisions. Check commencement and scheme availability before relying on individual protections.",
+      "official_url": "https://vidhansabha.bihar.gov.in/pdf/enected%20bill/gudget2025/1339.pdf",
+      "document_url": "https://vidhansabha.bihar.gov.in/pdf/enected%20bill/gudget2025/1339.pdf",
+      "legal_status": "status_unconfirmed",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-JH-GIG-ACT",
+      "title": "Jharkhand Platform-Based Gig Workers Act, 2025 — published text",
+      "authority": "Government of Jharkhand",
+      "jurisdiction": "state",
+      "state": "Jharkhand",
+      "source_type": "act",
+      "worker_types": [
+        "gig_worker",
+        "platform_worker"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare",
+        "platform_deactivation",
+        "unpaid_wages"
+      ],
+      "section": "Section 1",
+      "content": "The published Act establishes a framework for a welfare board, welfare fund, registration and dispute resolution for platform-based gig workers in Jharkhand. Section 1 leaves commencement to a separate Gazette notification. Check commencement and implementing rules for the specific provision before using it in a grievance.",
+      "official_url": "https://shramadhan.jharkhand.gov.in/ftp/WebAdmin/documents/The_Jharkhand_Platform-based_Gig_Workers_%28Registration%20and%20Welfare%29_Act%2C2025.pdf",
+      "document_url": "https://shramadhan.jharkhand.gov.in/ftp/WebAdmin/documents/The_Jharkhand_Platform-based_Gig_Workers_%28Registration%20and%20Welfare%29_Act%2C2025.pdf",
+      "legal_status": "status_unconfirmed",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-JH-SHRAMADHAN",
+      "title": "Jharkhand Shramadhan labour downloads and wage notices",
+      "authority": "Department of Labour, Employment, Training and Skill Development, Government of Jharkhand",
+      "jurisdiction": "state",
+      "state": "Jharkhand",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages",
+        "registration"
+      ],
+      "section": "",
+      "content": "Shramadhan publishes state minimum-wage and variable dearness allowance notices, as well as labour resources. Use the notice that matches the wage period and employment category. Confirm with the department when the latest applicable notice is missing from the download list.",
+      "official_url": "https://shramadhan.jharkhand.gov.in/CLMS/downloads.action?head_type=1&pg_title=Downloads",
+      "document_url": "https://shramadhan.jharkhand.gov.in/CLMS/downloads.action?head_type=1&pg_title=Downloads",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-RJ-GIG-ACT",
+      "title": "Rajasthan Platform Based Gig Workers Act, 2023 — published text",
+      "authority": "Government of Rajasthan",
+      "jurisdiction": "state",
+      "state": "Rajasthan",
+      "source_type": "act",
+      "worker_types": [
+        "gig_worker",
+        "platform_worker"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare",
+        "platform_deactivation",
+        "unpaid_wages"
+      ],
+      "section": "Sections 1, 13–15",
+      "content": "The enacted text provides a framework for worker IDs, social security schemes, a grievance hearing and appeal. Section 1 makes commencement dependent on a separate state Gazette notification. Verify applicable commencement, rules and the operating grievance channel before citing a statutory deadline or directing a worker to file.",
+      "official_url": "https://prsindia.org/files/bills_acts/acts_states/rajasthan/2023/Act29of2023Rajasthan.pdf",
+      "document_url": "https://prsindia.org/files/bills_acts/acts_states/rajasthan/2023/Act29of2023Rajasthan.pdf",
+      "legal_status": "status_unconfirmed",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-RJ-BOCW",
+      "title": "Rajasthan LDMS construction worker welfare registration",
+      "authority": "Labour Department, Government of Rajasthan",
+      "jurisdiction": "state",
+      "state": "Rajasthan",
+      "source_type": "procedure",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare"
+      ],
+      "section": "",
+      "content": "The Labour Department Management System manual describes a BOCW Welfare Board route for individual construction-worker beneficiary registration. Select the worker or beneficiary route in LDMS and follow the current document checklist. Establishment registration in the same system serves a different applicant.",
+      "official_url": "https://ldms.rajasthan.gov.in/UserManual/Registration_User_Manual_Bilingual.pdf",
+      "document_url": "https://ldms.rajasthan.gov.in/UserManual/Registration_User_Manual_Bilingual.pdf",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-TG-GIG-LAUNCH",
+      "title": "Telangana gig worker welfare scheme — registration launch",
+      "authority": "Government of Telangana",
+      "jurisdiction": "state",
+      "state": "Telangana",
+      "source_type": "government_guidance",
+      "worker_types": [
+        "gig_worker",
+        "platform_worker"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare"
+      ],
+      "section": "",
+      "content": "The state announced the launch of its gig and platform worker welfare policy and online registration on 14 November 2026 and reported that the Rules Book was unveiled. Check the official registration process and current scheme rules for individual eligibility, insurance coverage and benefits.",
+      "official_url": "https://www.telangana.gov.in/news/2026/11/honble-cm-sri-a-revanth-reddy-along-with-honble-leader-of-opposition-in-the-lok-sabha-sri-rahul-gandhi-participates-in-the-launch-of-telangana-gig-workers-social-security-and-welfar/",
+      "document_url": "https://www.telangana.gov.in/news/2026/11/honble-cm-sri-a-revanth-reddy-along-with-honble-leader-of-opposition-in-the-lok-sabha-sri-rahul-gandhi-participates-in-the-launch-of-telangana-gig-workers-social-security-and-welfar/",
+      "legal_status": "announced",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-TG-KHAMMAM",
+      "title": "Khammam Labour Department — grievances and construction welfare assistance",
+      "authority": "District Administration, Khammam",
+      "jurisdiction": "state",
+      "state": "Telangana",
+      "source_type": "government_guidance",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages",
+        "workplace_injury",
+        "welfare",
+        "registration"
+      ],
+      "section": "",
+      "content": "The Khammam Labour Department page explains its grievance and enforcement functions and lists Telangana construction worker welfare services handled in the district. Use it to find local contacts for a workplace in Khammam. Workers in other districts should confirm their own district office.",
+      "official_url": "https://khammam.telangana.gov.in/khammam-district-labour-department/",
+      "document_url": "https://khammam.telangana.gov.in/khammam-district-labour-department/",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-DL-WAGE-ORDERS",
+      "title": "Delhi Labour Department minimum wage orders",
+      "authority": "Labour Department, Government of NCT of Delhi",
+      "jurisdiction": "ut",
+      "state": "Delhi",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages"
+      ],
+      "section": "",
+      "content": "Delhi’s Labour Department publishes wage orders with effective dates. The order dated 15 April 2025 is one dated entry in this directory. For a wage comparison, look up the order covering the pay period and the worker’s category, and verify with the department whether a later order applies.",
+      "official_url": "https://labour.delhi.gov.in/labour/current-minimum-wage-rate",
+      "document_url": "https://labour.delhi.gov.in/labour/current-minimum-wage-rate",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-DL-LABOUR-GRIEVANCE",
+      "title": "Delhi Labour Department contacts for unpaid wages and labour grievances",
+      "authority": "Labour Department, Government of NCT of Delhi",
+      "jurisdiction": "ut",
+      "state": "Delhi",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages",
+        "platform_deactivation"
+      ],
+      "section": "",
+      "content": "The Labour Department’s grievance directory covers non-payment of wages, minimum wage concerns, termination of services and other labour complaints. Use the office or contact serving the district of the workplace. Confirm the proper forum for a platform worker or any case where employee status is disputed.",
+      "official_url": "https://labour.delhi.gov.in/labour/whom-contact-help-or-grievance-redressal-hq",
+      "document_url": "https://labour.delhi.gov.in/labour/whom-contact-help-or-grievance-redressal-hq",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-DL-EMPLOYEE-COMP",
+      "title": "Delhi Employee Compensation Commissioners by district",
+      "authority": "Labour Department, Government of NCT of Delhi",
+      "jurisdiction": "ut",
+      "state": "Delhi",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "workplace_injury"
+      ],
+      "section": "",
+      "content": "The department lists district orders for Employee Compensation Commissioners. For an employment injury claim, check the district and listed order and ask the department which route applies to the worker. Retain relevant incident and medical records for the claim process.",
+      "official_url": "https://labour.delhi.gov.in/labour/order-employee-compensation-commissioners",
+      "document_url": "https://labour.delhi.gov.in/labour/order-employee-compensation-commissioners",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-TN-WELFARE-REG",
+      "title": "Tamil Nadu Unorganised Workers Welfare Boards — registration",
+      "authority": "Labour Department, Government of Tamil Nadu",
+      "jurisdiction": "state",
+      "state": "Tamil Nadu",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare"
+      ],
+      "section": "",
+      "content": "The Tamil Nadu Unorganised Workers Welfare Boards portal provides a new registration link and a login for existing applications. Select the board that corresponds to the worker’s occupation and follow that board’s checklist before applying.",
+      "official_url": "https://tnuwwb.tn.gov.in/applications/register",
+      "document_url": "https://tnuwwb.tn.gov.in/applications/register",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-TN-WELFARE-CLAIMS",
+      "title": "Tamil Nadu Welfare Boards — benefit and workplace accident claims",
+      "authority": "Labour Department, Government of Tamil Nadu",
+      "jurisdiction": "state",
+      "state": "Tamil Nadu",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "workplace_injury",
+        "welfare"
+      ],
+      "section": "",
+      "content": "The claims portal lists separate benefits by board, including construction-board categories for some worksite accidents and assistance for dependants. Check the specific claim category, registration requirements and evidence checklist on the portal. Benefits and documents vary by board and claim.",
+      "official_url": "https://tnuwwb.tn.gov.in/claims/login",
+      "document_url": "https://tnuwwb.tn.gov.in/claims/login",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-TN-LABOUR-WAGES",
+      "title": "Tamil Nadu Labour Department — minimum wages and regional authorities",
+      "authority": "Labour Welfare and Skill Development Department, Government of Tamil Nadu",
+      "jurisdiction": "state",
+      "state": "Tamil Nadu",
+      "source_type": "government_guidance",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages"
+      ],
+      "section": "",
+      "content": "The department’s 2025–26 policy note describes wage enforcement and regional labour authorities. Use this as administrative background. Confirm the current wage notification and claims authority for the occupation, district and pay period with the department before filing.",
+      "official_url": "https://labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2025_26.pdf",
+      "document_url": "https://labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2025_26.pdf",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-KL-WAGE-NOTICES",
+      "title": "Kerala minimum wage notifications by employment",
+      "authority": "Labour Commissionerate, Government of Kerala",
+      "jurisdiction": "state",
+      "state": "Kerala",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages"
+      ],
+      "section": "",
+      "content": "The Kerala Labour Commissionerate lists minimum-wage notifications by employment and links the gazettes. Look up the worker’s employment and check whether the entry is preliminary or final. Use the final notification covering the pay period and applicable employment.",
+      "official_url": "https://lc.kerala.gov.in/en/minimum-wage-notifications",
+      "document_url": "https://lc.kerala.gov.in/en/minimum-wage-notifications",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-KL-BOCW",
+      "title": "Kerala Building and Other Construction Workers Welfare Board",
+      "authority": "Kerala Building and Other Construction Workers Welfare Board",
+      "jurisdiction": "state",
+      "state": "Kerala",
+      "source_type": "board",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare",
+        "workplace_injury"
+      ],
+      "section": "",
+      "content": "The Board’s portal describes the social security and welfare services it provides for construction workers. Use the Board’s member services and district contacts to confirm the process for registration or a benefit claim, and verify the requirements for the specific benefit.",
+      "official_url": "https://www.kbocwwboard.kerala.gov.in/kboc/",
+      "document_url": "https://www.kbocwwboard.kerala.gov.in/kboc/",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-WB-WELFARE",
+      "title": "West Bengal Bina Mulya Samajik Suraksha Yojana",
+      "authority": "Government of West Bengal",
+      "jurisdiction": "state",
+      "state": "West Bengal",
+      "source_type": "scheme",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare",
+        "workplace_injury"
+      ],
+      "section": "",
+      "content": "The state lists BM-SSY eligibility for West Bengal residents aged 18 to 60 who work in listed unorganised occupations, including self-employed workers. It describes accident and disability assistance and a state-paid provident fund contribution. Apply using the official portal or through the listed regional labour and facilitation offices. Check the occupation and benefit criteria.",
+      "official_url": "https://wb.gov.in/government-schemes-details-bina-mulya-samajik-suraksha-yojana.aspx",
+      "document_url": "https://wb.gov.in/government-schemes-details-bina-mulya-samajik-suraksha-yojana.aspx",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-WB-WAGE-DIRECTORY",
+      "title": "West Bengal Labour Commissionerate — minimum wage and service directory",
+      "authority": "Labour Commissionerate, Government of West Bengal",
+      "jurisdiction": "state",
+      "state": "West Bengal",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages"
+      ],
+      "section": "",
+      "content": "The state Labour Commissionerate provides a minimum wages section. Find the dated notification for the employment and category before assessing a wage deduction or short payment. Ask the responsible regional office when coverage or the applicable period is unclear.",
+      "official_url": "https://labour.wb.gov.in/lc/",
+      "document_url": "https://labour.wb.gov.in/lc/",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-OD-WAGES",
+      "title": "Odisha Labour Directorate — minimum wage and VDA orders",
+      "authority": "Labour Directorate, Government of Odisha",
+      "jurisdiction": "state",
+      "state": "Odisha",
+      "source_type": "portal",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages"
+      ],
+      "section": "",
+      "content": "The state Labour Directorate lists minimum-wage and variable dearness allowance orders, including an order effective 1 April 2026. Check for later orders and match the worker’s category and pay period before calculating a shortfall.",
+      "official_url": "https://labourdirectorate.odisha.gov.in/notifications-guidelines",
+      "document_url": "https://labourdirectorate.odisha.gov.in/notifications-guidelines",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-OD-BOCW",
+      "title": "Odisha One construction worker registration",
+      "authority": "Government of Odisha",
+      "jurisdiction": "state",
+      "state": "Odisha",
+      "source_type": "procedure",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "registration",
+        "welfare"
+      ],
+      "section": "",
+      "content": "Odisha One describes the individual registration route for the Odisha Building and Other Construction Workers Welfare Board and lists eligibility and documents. Check the current work-history and proof requirements before applying. Workers can use the state’s designated service or assistance channel.",
+      "official_url": "https://blogodishaone.odisha.gov.in/registration-of-construction-worker/",
+      "document_url": "https://blogodishaone.odisha.gov.in/registration-of-construction-worker/",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "source_id": "STATE-UP-WAGE-RULES",
+      "title": "Uttar Pradesh wage and labour rules gazette, 2026",
+      "authority": "Government of Uttar Pradesh",
+      "jurisdiction": "state",
+      "state": "Uttar Pradesh",
+      "source_type": "rule",
+      "worker_types": [
+        "all_workers"
+      ],
+      "issue_categories": [
+        "unpaid_wages"
+      ],
+      "section": "",
+      "content": "Invest UP publishes this state Gazette as its labour wages rules document. Check the Code on Wages portion and the state forms for the relevant wage issue. Confirm the current appointment of the claims authority and the applicable order for the occupation and pay period.",
+      "official_url": "https://invest.up.gov.in/wp-content/uploads/2026/09/479-RPH-Shram-anu-3-niyamawali-2026_060926.pdf",
+      "document_url": "https://invest.up.gov.in/wp-content/uploads/2026/09/479-RPH-Shram-anu-3-niyamawali-2026_060926.pdf",
+      "legal_status": "current",
+      "last_verified": "2026-11-29"
+    }
+  ]
+}
