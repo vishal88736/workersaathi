@@ -1,0 +1,101 @@
+# ─── Python ──────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.manifest
+*.spec
+
+# ─── Virtual Environments ──────────────────────────────────────────
+venv/
+.venv/
+env/
+.env_venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ─── Environment Variables & Secrets ───────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.crt
+client_secret.json
+
+# ─── IDEs & Editors ────────────────────────────────────────────────
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Data & Databases ──────────────────────────────────────────────
+backend/data/*
+*.db
+*.sqlite3
+*.sqlite
+.chroma/
+chroma_db/
+vectorstore/
+
+# ─── Logs & Caches ─────────────────────────────────────────────────
+*.log
+logs/
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+.tox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# ─── Generated Artifacts ───────────────────────────────────────────
+output/
+artifacts/
+backend/test_tts.wav
+*.pdf
+*.docx
+*.csv
+docs/_build/
+site/
+
+# ─── Agent AI / Assistant Tools ────────────────────────────────────
+.gemini/
+.cursor/
+brain/
+scratch/
+
+# --- Qdrant vector store (pre-built embeddings) -------------------
+!backend/data/qdrant/
+!backend/data/qdrant/**/
+!backend/data/qdrant/meta.json
+!backend/data/qdrant/**/*.sqlite
+*.lock
+backend/data/qdrant/.lock
+
