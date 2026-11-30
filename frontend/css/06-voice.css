@@ -1,0 +1,171 @@
+/* ══════════════════════════════════════════════════════════════════
+   06-voice.css — Voice workspace components
+   Language selector, text input, recording states, spinner
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Language Selector ────────────────────────────────────────────── */
+
+.lang-selector-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 0.25rem 0.5rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.lang-selector-wrapper:hover {
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.12);
+}
+
+.lang-selector-label {
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.lang-selector {
+    background: transparent;
+    border: none;
+    color: var(--text-primary, #e8e8e8);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    padding: 0.15rem 0;
+    min-width: 100px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23999'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0 center;
+    padding-right: 16px;
+}
+
+.lang-selector option {
+    background: #1a1a2e;
+    color: #e8e8e8;
+}
+
+
+/* ── End Session Button ───────────────────────────────────────────── */
+
+.end-session-btn {
+    display: none;
+    margin: 0.5rem auto;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.end-session-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+/* ── Recording States ─────────────────────────────────────────────── */
+
+.mic-btn.recording {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    animation: recording-pulse 1.2s ease-in-out infinite;
+}
+
+.mic-btn.recording-ready {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+}
+
+.mic-btn.processing {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%) !important;
+    cursor: wait;
+}
+
+.mic-area.is-recording .mic-ring {
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    animation-duration: 1.5s !important;
+}
+
+/* ── Mic Spinner (processing state) ───────────────────────────────── */
+
+.mic-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes recording-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+    }
+}
+
+/* ── Keyboard Hint Badges ─────────────────────────────────────────── */
+
+.kbd {
+    display: inline-block;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.7rem;
+    font-family: 'Plus Jakarta Sans', monospace;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    color: rgba(255,255,255,0.5);
+    vertical-align: middle;
+}
+
+.empty-state-hint {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+}
+
+/* ── Connected Status Enhancements ────────────────────────────────── */
+
+.status-badge.connected {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-badge.listening {
+    background: rgba(224, 122, 47, 0.15);
+    color: #e07a2f;
+    border: 1px solid rgba(224, 122, 47, 0.3);
+    animation: status-glow 2s ease-in-out infinite;
+}
+
+@keyframes status-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ── Voice Mode Indicator ─────────────────────────────────────────── */
+
+.voice-mode-badge {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.4rem;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 4px;
+    color: #a78bfa;
+    font-weight: 500;
+}

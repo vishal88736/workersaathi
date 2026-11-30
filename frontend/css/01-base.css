@@ -1,0 +1,129 @@
+/*
+ * 01-base.css — Design tokens, reset and base typography.
+ * WorkerSaathi — Modern Indian Legal Tech Design System.
+ */
+
+:root {
+    /* Backgrounds */
+    --bg-primary: #F8FAFC;
+    --bg-secondary: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-dark: #0F172A;
+    --bg-dark-soft: #1E293B;
+    --bg-subtle: #F1F5F9;
+
+    /* Saffron / Amber Brand Colors */
+    --saffron: #EA580C;
+    --saffron-hover: #C2410C;
+    --saffron-light: #FFF7ED;
+    --saffron-glow: rgba(234, 88, 12, 0.15);
+    --saffron-ring: rgba(234, 88, 12, 0.25);
+    --saffron-gradient: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+
+    /* Royal Navy & Slate */
+    --navy: #0F172A;
+    --navy-light: #1E293B;
+    --navy-muted: #334155;
+    --navy-subtle: #475569;
+
+    /* Semantic Status Accents */
+    --green: #10B981;
+    --green-dark: #047857;
+    --green-light: #ECFDF5;
+    --green-bg: #F0FDF4;
+
+    --red: #EF4444;
+    --red-dark: #B91C1C;
+    --red-light: #FEF2F2;
+    --red-bg: #FFF1F2;
+
+    --yellow: #F59E0B;
+    --yellow-dark: #B45309;
+    --yellow-light: #FFFBEB;
+
+    --indigo: #4F46E5;
+    --indigo-light: #EEF2FF;
+    --indigo-gradient: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+
+    /* Typography Colors */
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+    --text-white: #FFFFFF;
+
+    /* Borders & Dividers */
+    --border: #E2E8F0;
+    --border-light: #F1F5F9;
+    --border-focus: #EA580C;
+
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-dark-bg: rgba(15, 23, 42, 0.85);
+    --glass-dark-border: rgba(255, 255, 255, 0.1);
+
+    /* Shadows */
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 10px 25px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+    --shadow-xl: 0 20px 35px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+    --shadow-glow: 0 0 24px rgba(234, 88, 12, 0.25);
+
+    /* Radii */
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Reset & Base ──────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.4);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.7);
+}

@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Talk through a workplace problem, review your case details, and find local labour guidance.">
+    <title>WorkerSaathi — Workplace help</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/01-base.css?v=2.2">
+    <link rel="stylesheet" href="css/02-layout.css?v=2.3">
+    <link rel="stylesheet" href="css/03-components.css?v=2.2">
+    <link rel="stylesheet" href="css/04-responsive.css?v=2.2">
+    <link rel="stylesheet" href="css/05-modal.css?v=2.2">
+    <link rel="stylesheet" href="css/06-legal-hub.css?v=2.2">
+    <link rel="stylesheet" href="css/06-voice.css?v=2.3">
+    <link rel="stylesheet" href="css/07-workspace.css?v=1">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- ─── Vertical Navigation Sidebar Slab ────────────────────────── -->
+    <aside class="sidebar-nav" id="sidebarNav">
+        <!-- Sidebar Brand Header -->
+        <div class="sidebar-brand">
+            <a class="brand-wrapper" href="#voice" aria-label="WorkerSaathi home">
+                <span class="header-logo material-symbols-outlined" aria-hidden="true">graphic_eq</span>
+                <span class="brand-text">WorkerSaathi</span>
+            </a>
+            <button id="closeMobileMenuBtn" type="button" class="mobile-close-btn" aria-label="Close navigation">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+        </div>
+
+        <!-- Sidebar Navigation Slabs (Vertical Section Tabs) -->
+        <div class="sidebar-menu-wrapper">
+            <nav class="sidebar-menu" aria-label="Workspace">
+                <button class="nav-tab active" data-page="voice" onclick="navigateToPage('voice')" aria-current="page">
+                    <span class="nav-tab-icon material-symbols-outlined">mic</span>
+                    <div class="nav-tab-text">
+                        <span class="nav-tab-title">Voice assistant</span>
+                    </div>
+                </button>
+                <button class="nav-tab" data-page="state-guides" onclick="navigateToPage('state-guides')">
+                    <span class="nav-tab-icon material-symbols-outlined">map</span>
+                    <span class="nav-tab-title">State guides</span>
+                </button>
+                <button class="nav-tab" data-page="eligibility" onclick="navigateToPage('eligibility')">
+                    <span class="nav-tab-icon material-symbols-outlined">verified</span>
+                    <div class="nav-tab-text">
+                        <span class="nav-tab-title">Check eligibility</span>
+                    </div>
+                </button>
+                <button class="nav-tab" data-page="wages" onclick="navigateToPage('wages')">
+                    <span class="nav-tab-icon material-symbols-outlined">payments</span>
+                    <div class="nav-tab-text">
+                        <span class="nav-tab-title">Wage calculator</span>
+                    </div>
+                </button>
+                <button class="nav-tab" data-page="evidence" onclick="navigateToPage('evidence')">
+                    <span class="nav-tab-icon material-symbols-outlined">folder_shared</span>
+                    <div class="nav-tab-text">
+                        <span class="nav-tab-title">Evidence</span>
+                    </div>
+                </button>
+                <button class="nav-tab" data-page="complaint" onclick="navigateToPage('complaint')">
+                    <span class="nav-tab-icon material-symbols-outlined">gavel</span>
+                    <div class="nav-tab-text">
+                        <span class="nav-tab-title">Complaint draft</span>
+                    </div>
+                </button>
+                <button class="nav-tab" data-page="action-plan" onclick="navigateToPage('action-plan')">
+                    <span class="nav-tab-icon material-symbols-outlined">assignment</span>
+                    <div class="nav-tab-text">
+                        <span class="nav-tab-title">Action plan</span>
+                    </div>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer (Session Pill, Language & Connection Status) -->
+        <div class="sidebar-footer">
+            <button type="button" class="session-chip" id="currentSessionPill" onclick="ensureSession()">
+                Start a session
+            </button>
+        </div>
+    </aside>
+    <button type="button" id="mobileSidebarShade" class="mobile-sidebar-shade" hidden tabindex="-1" aria-label="Close navigation"></button>
+
+    <!-- ─── Main Content Wrapper ────────────────────────────────────── -->
+    <div class="main-content-wrapper">
+        
+        <!-- Clean Modern Top Header Bar -->
+        <header class="top-header-bar">
+            <div class="header-context">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileSidebar()" aria-label="Open navigation" aria-controls="sidebarNav" aria-expanded="false">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="breadcrumb-area">
+                    <span class="page-crumb" id="activePageCrumb">Voice assistant</span>
+                </div>
+            </div>
+
+            <div class="top-header-actions">
+                <a class="header-guide-link" href="#state-guides">Browse state guides <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+            </div>
+        </header>
+
+        <!-- ─── Dedicated Page Views Shell ───────────────────────────── -->
+        <main class="main-app-shell">
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PAGE 1: VOICE SAATHI (Conversational Voice Assistant)
+                 ═══════════════════════════════════════════════════════════ -->
+            <section class="page-view active" id="page-voice">
+                <div class="page-container">
+                    <section class="voice-welcome" aria-labelledby="voice-welcome-title">
+                        <div class="voice-welcome-copy">
+                            <h2 id="voice-welcome-title">Tell us what happened at work.</h2>
+                            <p>Talk through a pay problem or another workplace concern. Review what we heard and get a practical next step.</p>
+                            <div class="voice-welcome-actions">
+                                <button type="button" id="welcomeSpeakBtn" hidden>Speak now</button>
+                                <button type="button" id="guidedPayBtn">Start a pay case</button>
+                                <button type="button" id="samplePayBtn">Try a sample case</button>
+                            </div>
+                        </div>
+                        <div class="voice-language">
+                            <div class="voice-panel-heading">
+                                <span class="voice-panel-icon material-symbols-outlined" aria-hidden="true">graphic_eq</span>
+                                <div><strong>Voice input</strong><span id="voiceProvider" role="status">Checking voice connection…</span></div>
+                            </div>
+                            <div id="voiceLanguageOptions" class="voice-language-options" hidden>
+                                <label for="langSelect">Speaking language</label>
+                                <select id="langSelect"><option value="auto">Auto-detect</option></select>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="two-col-grid voice-layout">
+                        
+                        <!-- Left: Chat Message Stream -->
+                        <div class="card voice-conversation">
+                            <div class="card-header conversation-header">
+                                <div class="card-header-title">
+                                    <div class="card-header-icon material-symbols-outlined" aria-hidden="true">forum</div>
+                                    <div>
+                                        <h3>Your conversation</h3>
+                                        <div class="card-header-desc">Speak or type one answer at a time</div>
+                                    </div>
+                                </div>
+                                <span id="statusBadge" class="status-badge disconnected" role="status">Ready to start</span>
+                            </div>
+
+                            <div class="chat-messages" id="chatMessages" role="log" aria-label="Conversation" aria-live="polite">
+                                <div class="empty-state" id="emptyState">
+                                    <span class="voice-empty-icon material-symbols-outlined" aria-hidden="true">record_voice_over</span>
+                                    <div class="empty-state-title">Ready when you are</div>
+                                    <div class="empty-state-desc">Describe the issue in your own words. For example, “I still haven’t been paid for last week.”</div>
+                                </div>
+                            </div>
+
+                            <!-- Voice Mic Control Bar -->
+                            <div class="mic-area" id="micArea" hidden>
+                                <div class="mic-compact-strip">
+                                    <button class="mute-btn" id="muteBtn" aria-label="Mute/Unmute microphone" title="Mute microphone">
+                                        <svg id="muteIconUnmuted" viewBox="0 0 24 24">
+                                            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1-9c0-.55.45-1 1-1s1 .45 1 1v6c0 .55-.45 1-1 1s-1-.45-1-1V5z" />
+                                            <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                                        </svg>
+                                        <svg id="muteIconMuted" viewBox="0 0 24 24" style="display:none">
+                                            <path d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.55-.9l4.17 4.18L21 19.73 4.27 3z" />
+                                        </svg>
+                                    </button>
+
+                                    <div class="mic-visual-wrapper">
+                                        <canvas id="audioVisualizer" class="waveform-canvas" aria-hidden="true"></canvas>
+                                        <div class="mic-ring mic-ring-3" aria-hidden="true"></div>
+                                        <div class="mic-ring mic-ring-2" aria-hidden="true"></div>
+                                        <div class="mic-ring mic-ring-1" aria-hidden="true"></div>
+
+                                        <button type="button" class="mic-btn start" id="micBtn" aria-label="Start recording" title="Tap to speak" disabled>
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1-9c0-.55.45-1 1-1s1 .45 1 1v6c0 .55-.45 1-1 1s-1-.45-1-1V5z" />
+                                                <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <div class="mic-info-col">
+                                        <div class="mic-hints-row">
+                                            <span class="mic-hint" id="micHint" aria-live="polite">Checking microphone availability…</span>
+                                            <span class="mute-indicator" id="muteIndicator">Mic muted</span>
+                                        </div>
+                                        <span class="mic-lang-hint">Tap again when you’re done speaking</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Text Chat Input Bar -->
+                            <div class="chat-input-bar text-input-area">
+                                <div class="chat-input-wrapper">
+                                    <span class="chat-input-icon material-symbols-outlined">chat</span>
+                                    <input type="text" id="textInput" class="chat-text-input text-input" aria-label="Your message" placeholder="Or type your answer…" autocomplete="off" />
+                                    <button id="sendTextBtn" class="chat-send-btn send-text-btn" title="Send message" aria-label="Send message">
+                                        <span class="material-symbols-outlined">send</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Live Case Progress & Real-Time Case Facts Matrix -->
+                        <aside class="voice-context" aria-label="Case and local guidance">
+                            <a class="local-guide-card" href="#state-guides">
+                                <span class="local-guide-icon material-symbols-outlined" aria-hidden="true">location_on</span>
+                                <div><strong>Find help where you work</strong><span>Source links for wages, benefits, and complaints</span></div>
+                                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                            </a>
+                            
+                            <!-- Card 1: Case Progress Tracker (Live Speech Milestones) -->
+                            <details class="card voice-detail">
+                                <summary>Case progress</summary>
+
+                                <div class="progress-tracker" id="progressTracker">
+                                    <div class="progress-step active" data-status="new,listening">
+                                        <div class="progress-dot-col">
+                                            <div class="progress-dot"></div>
+                                            <div class="progress-line"></div>
+                                        </div>
+                                        <span class="progress-label">Listening</span>
+                                    </div>
+                                    <div class="progress-step" data-status="classified">
+                                        <div class="progress-dot-col">
+                                            <div class="progress-dot"></div>
+                                            <div class="progress-line"></div>
+                                        </div>
+                                        <span class="progress-label">Issue identified</span>
+                                    </div>
+                                    <div class="progress-step" data-status="collecting_information,safety_check">
+                                        <div class="progress-dot-col">
+                                            <div class="progress-dot"></div>
+                                            <div class="progress-line"></div>
+                                        </div>
+                                        <span class="progress-label">Gathering details</span>
+                                    </div>
+                                    <div class="progress-step" data-status="retrieving_rights">
+                                        <div class="progress-dot-col">
+                                            <div class="progress-dot"></div>
+                                            <div class="progress-line"></div>
+                                        </div>
+                                        <span class="progress-label">Checking rights</span>
+                                    </div>
+                                    <div class="progress-step" data-status="rights_verified">
+                                        <div class="progress-dot-col">
+                                            <div class="progress-dot"></div>
+                                            <div class="progress-line"></div>
+                                        </div>
+                                        <span class="progress-label">Rights verified</span>
+                                    </div>
+                                    <div class="progress-step" data-status="action_plan_ready">
+                                        <div class="progress-dot-col">
+                                            <div class="progress-dot"></div>
+                                            <div class="progress-line"></div>
+                                        </div>
+                                        <span class="progress-label">Action plan ready</span>
+                                    </div>
+                                    <div class="progress-step" data-status="evidence_generated">
+                                        <div class="progress-dot-col">
+                                            <div class="progress-dot"></div>
+                                            <div class="progress-line"></div>
+                                        </div>
+                                        <span class="progress-label">Evidence ready</span>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <!-- Card 2: Live Case Facts Matrix -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-header-title">
+                                        <div class="card-header-icon case">📋</div>
+                                        <div>
+                                            <h3>Case details</h3>
+                                            <div class="card-header-desc">Details captured in this conversation</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="case-fields-grid" id="caseFields">
+                                    <div class="field-stat-card">
+                                        <span class="field-key">Status</span>
+                                        <span class="field-val empty" id="fStatus">—</span>
+                                    </div>
+                                    <div class="field-stat-card">
+                                        <span class="field-key">Worker Type</span>
+                                        <span class="field-val empty" id="fWorkerType">—</span>
+                                    </div>
+                                    <div class="field-stat-card">
+                                        <span class="field-key">Issue</span>
+                                        <span class="field-val empty" id="fIssue">—</span>
+                                    </div>
+                                    <div class="field-stat-card">
+                                        <span class="field-key">State</span>
+                                        <span class="field-val empty" id="fState">—</span>
+                                    </div>
+                                    <div class="field-stat-card">
+                                        <span class="field-key">Employer</span>
+                                        <span class="field-val empty" id="fEmployer">—</span>
+                                    </div>
+                                    <div class="field-stat-card">
+                                        <span class="field-key">Amount</span>
+                                        <span class="field-val empty" id="fAmount">—</span>
+                                    </div>
+                                    <div class="field-stat-card">
+                                        <span class="field-key">Safety</span>
+                                        <span class="field-val empty" id="fSafety">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Forensic AI Tool Call Invocations (Live Agent Brain) -->
+                            <details class="card voice-detail">
+                                <summary>Assistant activity</summary>
+                                <div class="tool-log" id="toolLog">
+                                    <div class="tool-entry" style="color:var(--text-muted)">No actions yet.</div>
+                                </div>
+                            </details>
+
+                        </aside>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PAGE 2: ELIGIBILITY NAVIGATOR (Full-Width Statutory Checker)
+                 ═══════════════════════════════════════════════════════════ -->
+            <section class="page-view state-guides-page" id="page-state-guides" aria-labelledby="state-guides-heading">
+                <div class="page-container">
+                    <header class="state-guides-heading">
+                        <h2 id="state-guides-heading">Labour guidance by state</h2>
+                        <p>Choose where you work to find relevant wage orders, benefits, and official contacts.</p>
+                    </header>
+                    <div class="state-browser">
+                        <div class="state-browser-filters">
+                            <label for="guideState">Workplace location</label>
+                            <select id="guideState" disabled><option value="">Choose a state or union territory</option></select>
+                            <label for="guideTopic">Topic</label>
+                            <select id="guideTopic" disabled>
+                                <option value="">All topics</option>
+                                <option value="unpaid_wages">Pay and deductions</option>
+                                <option value="workplace_injury">Workplace injury</option>
+                                <option value="platform_deactivation">Platform account issues</option>
+                                <option value="registration">Worker registration</option>
+                                <option value="welfare">Welfare and benefits</option>
+                            </select>
+                        </div>
+                        <div class="state-browser-results">
+                            <p id="guideStatus" class="guide-status" role="status"></p>
+                            <button id="guideRetry" class="workspace-button" type="button" hidden>Retry</button>
+                            <div id="guideResults" class="guide-results"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-view" id="page-eligibility">
+                <div class="page-container">
+                    <div class="page-hero-banner">
+                        <div class="hero-info">
+                            <h2>Check eligibility</h2>
+                            <p>Review the information needed for worker registration and welfare.</p>
+                        </div>
+                    </div>
+
+                    <div class="two-col-grid">
+                        <!-- Left Column: Verification Parameters -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-title">
+                                    <div class="card-header-icon" style="background:#ECFDF5;color:#10B981;">🛡️</div>
+                                    <div>
+                                        <h3>Worker Tenure & Credentials</h3>
+                                        <div class="card-header-desc">Enter your platform engagement details</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="calc-field">
+                                <label>Days with Primary Aggregator (e.g., Swiggy, Zomato, Blinkit, Urban Company)</label>
+                                <input type="number" id="eligDaysInput" class="calc-input no-prefix" value="95" min="0">
+                                <div class="preset-chips-row">
+                                    <span style="font-size:0.72rem;color:var(--text-muted);">Quick Presets:</span>
+                                    <button class="preset-chip" onclick="setEligDaysPreset(30)">30 Days (Probation)</button>
+                                    <button class="preset-chip" onclick="setEligDaysPreset(90)">90 Days (Statutory Threshold)</button>
+                                    <button class="preset-chip" onclick="setEligDaysPreset(120)">120 Days (Multi-App)</button>
+                                    <button class="preset-chip" onclick="setEligDaysPreset(180)">180 Days (Senior)</button>
+                                </div>
+                            </div>
+
+                            <div class="calc-field">
+                                <label>Total Number of Aggregator Platforms Active On</label>
+                                <input type="number" id="eligAppsInput" class="calc-input no-prefix" value="1" min="1">
+                            </div>
+
+                            <div class="switch-wrapper">
+                                <div class="switch-label-group">
+                                    <span class="switch-label">e-Shram Portal Registration</span>
+                                    <span class="switch-subtext">Registered with 12-digit Universal Account Number (UAN)</span>
+                                </div>
+                                <input type="checkbox" id="eligEshramCheck" class="custom-switch" checked>
+                            </div>
+
+                            <div class="calc-field">
+                                <label>State Jurisdiction of Work</label>
+                                <select class="calc-input no-prefix" style="cursor:pointer;" onchange="runEligibilityCheck()">
+                                    <option value="Rajasthan">Rajasthan (State Act 2023 Enacted)</option>
+                                    <option value="Karnataka">Karnataka (Platform Welfare Bill Enacted)</option>
+                                    <option value="Maharashtra">Maharashtra (Gig Welfare Board)</option>
+                                    <option value="Delhi">Delhi NCT (Aggregator Policy 2023)</option>
+                                    <option value="Other">Other States (Central Social Security Code)</option>
+                                </select>
+                            </div>
+
+                            <button class="calc-btn" onclick="runEligibilityCheck()">
+                                <span class="material-symbols-outlined">gavel</span> Verify Statutory Rights & Eligibility
+                            </button>
+                        </div>
+
+                        <!-- Right Column: Statutory Verdict & Visual Progress -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-title">
+                                    <div class="card-header-icon" style="background:#FEF3C7;color:#D97706;">📊</div>
+                                    <div>
+                                        <h3>Statutory Evaluation Verdict</h3>
+                                        <div class="card-header-desc">Instant legal rights breakdown & entitlements</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Verdict Banner -->
+                            <div id="eligStatusBanner" class="eligibility-status-banner conditionally_eligible">
+                                🔍 Awaiting work details — Click Verify above or enter days
+                            </div>
+
+                            <!-- 90/120 Day Rule Progress Bar -->
+                            <div class="tenure-progress-box">
+                                <div class="tenure-progress-labels">
+                                    <span>Code on Social Security (90-Day Single / 120-Day Multi Threshold)</span>
+                                    <span id="tenureProgressLabel">0 / 90 days completed</span>
+                                </div>
+                                <div class="tenure-progress-bar">
+                                    <div class="tenure-progress-fill" id="tenureProgressFill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Criteria Checks Grid -->
+                            <div id="eligCriteriaList" class="criteria-list">
+                                <div class="criteria-item passed">
+                                    <span class="criteria-icon">✓</span>
+                                    <div class="criteria-content">
+                                        <strong>Section 114 Aggregator Coverage</strong>
+                                        <span>Worker operates on certified digital marketplace aggregator (Basis: Code on Social Security 2020)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- State Specific Rights -->
+                            <div id="eligStateRights" class="statutory-callout" style="display:none;"></div>
+
+                            <div class="statutory-callout">
+                                ⚖️ <strong>Statutory Notice:</strong> Under the Code on Social Security 2020, aggregator registration is mandatory. Protections against arbitrary app deactivation, wage withholding, and denial of grievance redressal are enforceable immediately under the Industrial Disputes Act and State Welfare frameworks.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PAGE 3: WAGE & CLAIM CALCULATOR (Full-Width Financial Workbench)
+                 ═══════════════════════════════════════════════════════════ -->
+            <section class="page-view" id="page-wages">
+                <div class="page-container">
+                    <div class="page-hero-banner">
+                        <div class="hero-info">
+                            <h2><span class="material-symbols-outlined" style="color:#F59E0B;font-size:1.6rem;">payments</span> Estimate unpaid wages</h2>
+                            <p>Enter the pay you expected and the deductions you want to review.</p>
+                        </div>
+                    </div>
+
+                    <div class="two-col-grid">
+                        <!-- Left Column: Dispute Inputs -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-title">
+                                    <div class="card-header-icon" style="background:#FEF3C7;color:#D97706;">🧮</div>
+                                    <div>
+                                        <h3>Financial Dispute Breakdown</h3>
+                                        <div class="card-header-desc">Enter earnings, deductions, and disputed periods</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="calc-field">
+                                <label>Base Unpaid Wages / Completed Disputed Trips (₹)</label>
+                                <div class="calc-input-wrapper">
+                                    <span class="calc-input-prefix">₹</span>
+                                    <input type="number" id="calcBaseInput" class="calc-input" placeholder="e.g. 12000" value="12000">
+                                </div>
+                            </div>
+
+                            <div class="calc-field">
+                                <label>Withheld Incentives & Surge Bonuses (₹)</label>
+                                <div class="calc-input-wrapper">
+                                    <span class="calc-input-prefix">₹</span>
+                                    <input type="number" id="calcIncInput" class="calc-input" placeholder="e.g. 3000" value="3000">
+                                </div>
+                            </div>
+
+                            <div class="calc-field">
+                                <label>Arbitrary Penalties & Unlawful Deductions (₹)</label>
+                                <div class="calc-input-wrapper">
+                                    <span class="calc-input-prefix">₹</span>
+                                    <input type="number" id="calcDedInput" class="calc-input" placeholder="e.g. 2500" value="2500">
+                                </div>
+                            </div>
+
+                            <div class="calc-field">
+                                <label>Disputed Period of Engagement</label>
+                                <input type="text" id="calcPeriodInput" class="calc-input no-prefix" value="Last 2 weeks">
+                            </div>
+
+                            <div class="preset-chips-row" style="margin-top:0.25rem;margin-bottom:1rem;">
+                                <span style="font-size:0.72rem;color:var(--text-muted);">Dispute Presets:</span>
+                                <button class="preset-chip" onclick="setWagePreset(12000, 3000, 2500, 'Last 2 weeks')">Swiggy Payout Dispute (₹17.5k)</button>
+                                <button class="preset-chip" onclick="setWagePreset(8500, 2200, 4800, 'July 2024')">Zomato Heavy Deduction (₹15.5k)</button>
+                                <button class="preset-chip" onclick="setWagePreset(18000, 4500, 3000, 'Factory 1 Month')">Factory Monthly Wage (₹25.5k)</button>
+                            </div>
+
+                            <button class="calc-btn" onclick="runWageCalculation()">
+                        <span class="material-symbols-outlined">calculate</span> Calculate wage estimate
+                            </button>
+                        </div>
+
+                        <!-- Right Column: Statutory Claim Demand Results -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-title">
+                                    <div class="card-header-icon" style="background:#ECFDF5;color:#10B981;">📈</div>
+                                    <div>
+                                        <h3>Wage estimate</h3>
+                                        <div class="card-header-desc">Review the unpaid amount and any potential compensation</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p id="wageResultsEmpty" class="workspace-empty">Enter your details and calculate to see the breakdown.</p>
+                            <div class="wage-results-card" id="wageResultsCard" hidden>
+                                <!-- Hero Grand Total Card -->
+                                <div class="wage-hero-card">
+                                    <div class="wage-hero-header">
+                                        <span>Estimated amount for review</span>
+                                    </div>
+                                    <div class="wage-hero-amount" id="resTotalClaimDemand">₹70,000</div>
+                                    <div class="wage-hero-subtext">
+                                        <span class="material-symbols-outlined" style="font-size:16px;">verified</span>
+                                        Includes statutory compensation for deliberate delay & deductions
+                                    </div>
+                                </div>
+
+                                <!-- Itemized Forensic Rows -->
+                                <div class="wage-breakdown-card">
+                                    <div class="wage-stat-row">
+                                        <span>Base Unpaid Earnings</span>
+                                        <strong id="resBasePay">₹12,000</strong>
+                                    </div>
+                                    <div class="wage-stat-row">
+                                        <span>Withheld Incentives & Surges</span>
+                                        <strong id="resIncentives">₹3,000</strong>
+                                    </div>
+                                    <div class="wage-stat-row">
+                                        <span>Unauthorized Arbitrary Deductions</span>
+                                        <strong id="resDeductions" style="color:var(--red);">₹2,500</strong>
+                                    </div>
+                                    <div class="wage-stat-row total">
+                                        <span>Net Principal Balance Owed</span>
+                                        <span id="resPrincipalTotal">₹17,500</span>
+                                    </div>
+                                    <div class="wage-stat-row compensation">
+                                        <span>Potential compensation under Section 45</span>
+                                        <span id="resStatutoryDamages">+₹52,500</span>
+                                    </div>
+                                </div>
+
+                                <!-- Section 18 Violation Shield -->
+                                <div id="resViolationPill" class="violation-pill" style="display:none;">
+                                    <span class="material-symbols-outlined" style="color:var(--red);">warning</span>
+                                    <span><strong>Section 18(3) Breach:</strong> Deductions exceed the 50% legal cap mandated by Code on Wages, 2019.</span>
+                                </div>
+
+                                <div style="margin-top:1.25rem;">
+                                    <button class="calc-btn" style="background:var(--indigo-gradient);" onclick="transferToComplaint()">
+                                        <span class="material-symbols-outlined">send_and_archive</span> Use in complaint draft
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PAGE 4: EVIDENCE LOCKER & TIMELINE (Full-Width Document Hub)
+                 ═══════════════════════════════════════════════════════════ -->
+            <section class="page-view" id="page-evidence">
+                <div class="page-container">
+                    <div class="page-hero-banner">
+                        <div class="hero-info">
+                            <h2><span class="material-symbols-outlined" style="color:#4F46E5;font-size:1.6rem;">folder_shared</span> Corroborated Evidence Locker & Timeline</h2>
+                            <p>Secure ingestion of earnings screenshots, WhatsApp logs, and deactivation notices with automated PII masking</p>
+                        </div>
+                        <div class="hero-badges">
+                            <span class="statute-pill">🛡️ Automated PII Redaction Active</span>
+                            <span class="statute-pill">📸 OCR & Invoice Extraction</span>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Shield Banner -->
+                    <div class="privacy-shield-banner">
+                        <span class="material-symbols-outlined" style="font-size:22px;">shield</span>
+                        <span><strong>Privacy Shield Guaranteed:</strong> Aadhaar numbers (12-digit UID), PAN cards, bank account details, and OTPs are automatically masked before saving or transmitting.</span>
+                    </div>
+
+                    <!-- Drag and Drop Dropzone -->
+                    <div class="upload-dropzone" id="evidenceDropzone">
+                        <div class="upload-icon">📸</div>
+                        <div class="upload-title">Drop payment screenshot, statement, or click to upload</div>
+                        <div class="upload-hint">Upload Swiggy/Zomato earnings tabs, WhatsApp chat logs, or deactivation screens (PNG, JPG, PDF up to 25MB)</div>
+                        <div id="uploadStatusHint" style="font-size:0.8rem;color:var(--saffron);margin-top:0.75rem;font-weight:600;"></div>
+                    </div>
+                    <input type="file" id="evidenceFileInput" style="display:none;" accept="image/*,application/pdf">
+
+                    <div class="two-col-grid">
+                        <!-- Left: Uploaded Evidence Grid -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-title">
+                                    <div class="card-header-icon" style="background:#EEF2FF;color:#4F46E5;">📎</div>
+                                    <div>
+                                        <h3>Uploaded Evidence Records</h3>
+                                        <div class="card-header-desc">Chronologically catalogued annexures for court filing</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="evidenceItemsList" class="evidence-items-grid">
+                                <div style="color:var(--text-muted);font-size:0.82rem;padding:1rem 0;">No evidence files uploaded yet. Drag & drop above.</div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Chronological Corroborated Timeline -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-title">
+                                    <div class="card-header-icon" style="background:#FEF3C7;color:#D97706;">⏳</div>
+                                    <div>
+                                        <h3>Corroborated Case Timeline</h3>
+                                        <div class="card-header-desc">Event chronology synthesized from statements & documents</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="evidenceTimelineNodes" class="timeline-container">
+                                <div class="timeline-node">
+                                    <div class="timeline-node-date">Case Initiation</div>
+                                    <div class="timeline-node-desc">WorkerSaathi compiling chronological timeline of platform onboarding, disputes, and withholding...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PAGE 5: COMPLAINT DRAFTING STUDIO (Formal Legal Petition Studio)
+                 ═══════════════════════════════════════════════════════════ -->
+            <section class="page-view" id="page-complaint">
+                <div class="page-container">
+                    <div class="page-hero-banner">
+                        <div class="hero-info">
+                            <h2><span class="material-symbols-outlined" style="color:#EF4444;font-size:1.6rem;">gavel</span> Prepare a complaint draft</h2>
+                            <p>Choose who will receive the message and review it before sharing.</p>
+                        </div>
+                    </div>
+
+                    <!-- Authority & Language Selection Bar -->
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+                            <span style="font-size:0.85rem;font-weight:700;color:var(--text-primary);">Select Filing Authority & Forum:</span>
+                            <div class="lang-toggle-pills">
+                                <button class="lang-pill active" data-lang="en" onclick="selectComplaintLanguage('en')">English</button>
+                                <button class="lang-pill" data-lang="hi" onclick="selectComplaintLanguage('hi')">हिंदी (Hindi)</button>
+                            </div>
+                        </div>
+
+                        <div class="authority-select-grid">
+                            <button class="auth-pill active" data-auth="labour_commissioner" onclick="selectComplaintAuthority('labour_commissioner')">
+                                🏛️ <span>Labour Commissioner (Conciliation Officer)</span>
+                            </button>
+                            <button class="auth-pill" data-auth="aggregator_grievance_officer" onclick="selectComplaintAuthority('aggregator_grievance_officer')">
+                                🏢 <span>Platform Nodal Grievance Redressal</span>
+                            </button>
+                            <button class="auth-pill" data-auth="dlsa_legal_aid" onclick="selectComplaintAuthority('dlsa_legal_aid')">
+                                ⚖️ <span>DLSA Free Legal Aid Panel Advocate</span>
+                            </button>
+                            <button class="auth-pill" data-auth="state_welfare_board" onclick="selectComplaintAuthority('state_welfare_board')">
+                                📋 <span>State Platform Gig Workers Welfare Board</span>
+                            </button>
+                        </div>
+
+                        <button class="calc-btn" onclick="generateLegalComplaint()">
+                            <span class="material-symbols-outlined">edit_document</span> Draft Formal Legal Petition
+                        </button>
+                    </div>
+
+                    <!-- Official Filing Guidance Callout -->
+                    <div id="filingGuidanceBox" class="statutory-callout" style="display:none;margin-top:0;"></div>
+
+                    <!-- Courtroom Parchment Preview -->
+                    <div class="card" style="padding:0;overflow:hidden;">
+                        <div class="card-header" style="padding:1rem 1.5rem;margin-bottom:0;background:var(--bg-subtle);">
+                            <div class="card-header-title">
+                                <div class="card-header-icon" style="background:#FEE2E2;color:#DC2626;">📜</div>
+                                <div>
+                                    <h3>Complaint draft preview</h3>
+                                    <div class="card-header-desc">Complete with statutory grounds, statement of claim, and verification affidavit</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="complaint-preview-box" id="complaintPreviewBox">
+                            <p style="color:var(--text-muted);text-align:center;padding:4rem 0;">
+                                Click <strong>"Draft Formal Legal Petition"</strong> above to generate an official complaint complete with case title, statutory grounds under Code on Wages & Social Security, itemized forensic financial annexure, and prayer for reliefs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Action Toolbar -->
+                    <div class="complaint-actions-row">
+                        <button class="complaint-btn secondary" onclick="copyComplaintToClipboard()">
+                            <span class="material-symbols-outlined">content_copy</span> Copy Formal Complaint Text
+                        </button>
+                        <button class="complaint-btn primary" onclick="printOrSaveComplaintPdf()">
+                            <span class="material-symbols-outlined">print</span> Print / Save Courtroom Petition as PDF
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PAGE 6: CASE DOSSIER & ACTION PLAN (Strategic Roadmap)
+                 ═══════════════════════════════════════════════════════════ -->
+            <section class="page-view" id="page-action-plan">
+                <div class="page-container">
+                    <div class="page-hero-banner">
+                        <div class="hero-info">
+                            <h2>Plan your next steps</h2>
+                            <p>Review practical steps based on the details you’ve shared.</p>
+                        </div>
+                        <div class="hero-badges">
+                            <button class="calc-btn" style="padding:0.5rem 1rem;font-size:0.8rem;width:auto;" onclick="generateFullActionPlan()">
+                                Generate action plan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Statutory Authority Escalation Directory -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-title">
+                                <div class="card-header-icon" style="background:#ECFDF5;color:#10B981;">🏛️</div>
+                                <div>
+                                    <h3>Where to look for help</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-help-grid">
+                            <div class="field-stat-card" style="padding:1rem;">
+                                <strong style="color:var(--navy);font-size:0.9rem;display:flex;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">
+                                    <span>🏛️</span> Office of Labour Commissioner
+                                </strong>
+                                <span style="font-size:0.78rem;color:var(--text-secondary);line-height:1.45;">
+                                    Find the labour office and guidance for the location where you work. <a href="#state-guides">Browse state guides</a>.
+                                </span>
+                            </div>
+                            <div class="field-stat-card" style="padding:1rem;">
+                                <strong style="color:var(--navy);font-size:0.9rem;display:flex;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">
+                                    <span>🏢</span> Platform Nodal Grievance Redressal
+                                </strong>
+                                <span style="font-size:0.78rem;color:var(--text-secondary);line-height:1.45;">
+                                    Use the contact listed by the platform. Keep the ticket number and any written response.
+                                </span>
+                            </div>
+                            <div class="field-stat-card" style="padding:1rem;">
+                                <strong style="color:var(--navy);font-size:0.9rem;display:flex;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">
+                                    <span>⚖️</span> DLSA Free Legal Aid Panel
+                                </strong>
+                                <span style="font-size:0.78rem;color:var(--text-secondary);line-height:1.45;">
+                                    Free advocate representation through District Legal Services Authority for workers earning below the statutory income ceiling. NALSA National Helpline: <strong>15100</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Strategic Action Plan Area -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-title">
+                                <div class="card-header-icon" style="background:#FEF3C7;color:#D97706;">⚖️</div>
+                                <div>
+                                    <h3>Your action plan</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="actionPlanDisplayArea">
+                            <div style="text-align:center;padding:3rem 0;color:var(--text-muted);">
+                                <p>Generate a plan when you’re ready to review the next steps for your case.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+    </div>
+
+<!-- Fallback Modal for Action Plan (Legacy API Support) -->
+<div id="actionPlanModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Generated Legal Action Plan</h2>
+            <button id="closeModalBtn" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body" id="actionPlanBody">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Generating statutory Indian Legal Action Plan...</p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="downloadPdfBtn" class="btn primary" disabled>Download PDF</button>
+        </div>
+    </div>
+</div>
+
+<!-- ─── Application Logic Scripts ───────────────────────────────── -->
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/api.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/legal_hub.js"></script>
+<script src="js/state_guides.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

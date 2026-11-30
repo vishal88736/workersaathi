@@ -1,0 +1,114 @@
+/*
+ * 04-responsive.css — Responsive layout breakpoints for vertical sidebar architecture.
+ * WorkerSaathi — Modern Indian Legal Tech Platform.
+ */
+
+/* ─── Reduced Motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ─── Tablet & Narrow Laptop Breakpoints (≤ 1180px) ──────── */
+@media (max-width: 1180px) {
+    .sidebar-nav {
+        width: 250px;
+    }
+
+    .page-view {
+        padding: 1.5rem 1.5rem 2rem 1.5rem;
+    }
+
+    .two-col-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .two-col-grid.voice-layout {
+        grid-template-columns: minmax(0, 1fr) 310px;
+        gap: 1rem;
+    }
+}
+
+/* ─── Mobile & Tablet Breakpoints (≤ 900px) ──────────────── */
+@media (max-width: 900px) {
+    .two-col-grid.voice-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: unset;
+    }
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .sidebar-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        transform: translateX(-100%);
+        transition: transform var(--transition);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .sidebar-nav.mobile-open {
+        transform: translateX(0);
+    }
+
+    .top-header-bar {
+        padding: 0 1rem;
+    }
+
+    .page-view {
+        padding: 1rem 1rem 2rem 1rem;
+    }
+
+    .page-hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .hero-badges {
+        flex-wrap: wrap;
+    }
+
+    .authority-select-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Small Mobile Breakpoints (≤ 600px) ─────────────────── */
+@media (max-width: 600px) {
+    .breadcrumb-area .brand-crumb {
+        display: none;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .complaint-preview-box {
+        padding: 1.25rem;
+    }
+
+    .complaint-actions-row {
+        flex-direction: column;
+    }
+
+    .wage-hero-amount {
+        font-size: 2rem;
+    }
+
+    .case-fields-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
