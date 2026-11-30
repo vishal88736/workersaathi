@@ -1,0 +1,1 @@
+"""WorkerSaathi FastAPI application."""
